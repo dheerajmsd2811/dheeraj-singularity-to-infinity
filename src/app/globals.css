@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+:root {
+  --bg-absolute: #020308;
+  --bg-deep: #070b16;
+  --bg-navy: #101a32;
+  --nebula-blue: #233f78;
+  --stellar-violet: #6851a6;
+  --plasma-cyan: #63d9e8;
+  --supernova-white: #f4f6ff;
+  --atomic-silver: #cbd4e4;
+  --stellar-gold: #ecc478;
+  --matter-grey: #9aa8bf;
+
+  --surface-panel: rgba(5, 9, 20, 0.86);
+  --surface-elevated: rgba(9, 15, 30, 0.92);
+  --border-hairline: rgba(184, 194, 212, 0.2);
+  --border-bright: rgba(99, 217, 232, 0.45);
+
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-absolute);
+    color: var(--supernova-white);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-absolute);
+    color: var(--supernova-white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(99, 217, 232, 0.25);
+    color: var(--supernova-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--plasma-cyan);
+    outline-offset: 3px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-scientific {
+  font-family: var(--font-mono);
+}
+
+/* Hairline cosmic panels — high legibility, restrained depth, zero cheap neon */
+.cosmic-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 13, 27, 0.88) 0%,
+    rgba(4, 7, 16, 0.93) 100%
+  );
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.cosmic-panel-interactive {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 13, 27, 0.84) 0%,
+    rgba(4, 7, 16, 0.9) 100%
+  );
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.35s ease;
+}
+
+.cosmic-panel-interactive:hover {
+  border-color: rgba(99, 217, 232, 0.48);
+  background: linear-gradient(
+    180deg,
+    rgba(13, 22, 42, 0.9) 0%,
+    rgba(6, 10, 22, 0.95) 100%
+  );
+}
+
+/* Crisp readability shadows for floating typography over cosmic canvas */
+.cosmic-heading-shadow {
+  text-shadow: 0 2px 30px rgba(2, 3, 8, 0.92), 0 1px 10px rgba(2, 3, 8, 0.8);
+}
+
+.cosmic-copy-shadow {
+  text-shadow: 0 1px 18px rgba(2, 3, 8, 0.95);
+}
+
+.cosmic-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.82rem 1.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bg-absolute);
+  background: var(--supernova-white);
+  border: 1px solid var(--supernova-white);
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.cosmic-btn-primary:hover {
+  background: var(--plasma-cyan);
+  border-color: var(--plasma-cyan);
+  box-shadow: 0 0 28px rgba(99, 217, 232, 0.24);
+  transform: translateY(-1px);
+}
+
+.cosmic-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.82rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--supernova-white);
+  background: rgba(5, 9, 20, 0.82);
+  border: 1px solid rgba(203, 212, 228, 0.42);
+  border-radius: 9999px;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.cosmic-btn-ghost:hover {
+  border-color: rgba(99, 217, 232, 0.55);
+  background: rgba(16, 26, 50, 0.72);
+  transform: translateY(-1px);
+}
+
+/* CSS-only fallback nebula when WebGL is unavailable */
+.cosmic-css-fallback {
+  background:
+    radial-gradient(ellipse 65% 45% at 50% 42%, rgba(99, 217, 232, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 24% 62%, rgba(104, 81, 166, 0.18), transparent 72%),
+    radial-gradient(ellipse 45% 40% at 76% 32%, rgba(229, 185, 109, 0.12), transparent 70%),
+    radial-gradient(circle at 50% 50%, #070b16 0%, #020308 100%);
+}
+
+/* Elegant thin scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #020308;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(184, 194, 212, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 217, 232, 0.45);
+}
+
+/* Subtle pulsing singularity CSS helper */
+@keyframes singularityPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+.animate-singularity-pulse {
+  animation: singularityPulse 3.2s ease-in-out infinite;
+}
+
+/* Blog article typography & syntax highlighting */
+.cosmic-prose {
+  color: var(--atomic-silver);
+  line-height: 1.78;
+  font-size: 1.03rem;
+}
+
+.cosmic-prose h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+  line-height: 1.15;
+  color: var(--supernova-white);
+  margin-top: 2.6rem;
+  margin-bottom: 1rem;
+  scroll-margin-top: 6rem;
+}
+
+.cosmic-prose h3 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: var(--supernova-white);
+  margin-top: 1.9rem;
+  margin-bottom: 0.7rem;
+  scroll-margin-top: 6rem;
+}
+
+.cosmic-prose p {
+  margin-bottom: 1.25rem;
+}
+
+.cosmic-prose ul,
+.cosmic-prose ol {
+  margin: 1rem 0 1.4rem 1.4rem;
+}
+
+.cosmic-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.cosmic-prose a {
+  color: var(--plasma-cyan);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cosmic-prose blockquote {
+  border-left: 2px solid var(--stellar-gold);
+  padding: 0.4rem 0 0.4rem 1.25rem;
+  margin: 1.6rem 0;
+  color: var(--supernova-white);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+}
+
+.cosmic-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: rgba(16, 26, 50, 0.75);
+  color: var(--plasma-cyan);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid rgba(99, 217, 232, 0.18);
+}
+
+.cosmic-code {
+  position: relative;
+  margin: 1.6rem 0;
+  padding: 2.3rem 1.2rem 1.2rem;
+  background: rgba(4, 7, 16, 0.92);
+  border: 1px solid rgba(184, 194, 212, 0.16);
+  border-radius: 12px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.cosmic-code-lang {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.85rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--matter-grey);
+}
+
+/* Minimal Highlight.js cosmic palette */
+.hljs-keyword,
+.hljs-selector-tag { color: #8a72ce; }
+.hljs-string,
+.hljs-attr { color: #e5b96d; }
+.hljs-title,
+.hljs-function,
+.hljs-built_in { color: #63d9e8; }
+.hljs-comment { color: #657187; font-style: italic; }
+.hljs-number,
+.hljs-literal { color: #f4f6ff; }
+
+/* Respect user reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-singularity-pulse {
+    animation: none;
+  }
+}
+
+.motion-calm .animate-singularity-pulse {
+  animation: none;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  background: var(--supernova-white);
+  color: var(--bg-absolute);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  border-radius: 8px;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}

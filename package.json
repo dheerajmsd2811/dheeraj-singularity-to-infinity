@@ -1,0 +1,35 @@
+{
+  "name": "dheeraj-singularity-to-infinity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DHEERAJ — From Singularity to Infinity: An immersive cosmic evolution portfolio for Dheeraj Kumar, Web Developer & UI/UX Designer in Bengaluru.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "framer-motion": "^12.23.0",
+    "gray-matter": "^4.0.3",
+    "gsap": "^3.13.0",
+    "highlight.js": "^11.11.1",
+    "lucide-react": "^0.542.0",
+    "marked": "^16.1.0",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.179.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.179.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0"
+  }
+}
